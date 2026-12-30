@@ -1,0 +1,16 @@
+# This describes the package
+
+# Here you have basic package settings
+name = "greeting"
+version = "0.1.0"
+defaultTargets = ["greeting"]
+
+# Here you have any library declarations
+# Notice in greeting-exe/lakefile.toml there is none
+[[lean_lib]]
+name = "Greeting"
+
+# Here you have the name of the executable and the root filename to execute.
+[[lean_exe]]
+name = "greeting"
+root = "Main"

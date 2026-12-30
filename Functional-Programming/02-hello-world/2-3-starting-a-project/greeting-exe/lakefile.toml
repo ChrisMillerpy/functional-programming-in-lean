@@ -1,0 +1,7 @@
+name = "greeting-exe"
+version = "0.1.0"
+defaultTargets = ["greeting-exe"]
+
+[[lean_exe]]
+name = "greeting-exe"
+root = "Main"
