@@ -84,6 +84,9 @@ MythicalCreature that Monster.mk expects in its first arg
 
 /- dot notation can work around inheritance, but not when
 using the lookup function.
+
+<<AHH this is why Monad.bind and Monad.pure don't work like I thought they would
+and I had to use Monad.toApplicative.pure and Monad.toBind.bind>>
 -/
 #eval troll.large -- >>> true
 #eval MythicalCreature.large troll
