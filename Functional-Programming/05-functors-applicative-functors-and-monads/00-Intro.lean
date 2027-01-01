@@ -103,3 +103,18 @@ constructor:
 field notation resolution order:
   Applicative, Functor, Pure, Seq, SeqLeft, SeqRight
 <<< -/
+
+
+/- Remember there is also some special syntax for to
+access Functor.map and Monad.bind
+
+infix operators:
+- a <$> b = Functor.map a b
+- a >>= b = Monad.toApplicative.bind a b
+-/
+
+#eval Functor.map (fun n => - n.toInt8) ([1, 2, 3] : List Nat) -- >>> [-1, -2, -3]
+#eval (fun n => - n.toInt8) <$> ([1, 2, 3] : List Nat) -- >>> [-1, -2, -3]
+
+#eval (Monad.toBind.bind (some 1) (fun n => some (n + 1))) -- >>> some 2
+#eval (some 1) >>= (fun n => some (n + 1)) -- >>> some 2
